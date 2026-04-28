@@ -1,0 +1,31 @@
+# Vercel 배포 체크리스트
+
+## 필수 파일
+- package.json
+- index.html
+- src/main.jsx
+- src/style.css
+- public/manifest.webmanifest
+- vercel.json
+- vite.config.js
+
+## Vercel 설정
+- Framework Preset: Vite
+- Install Command: npm install
+- Build Command: npm run build
+- Output Directory: dist
+
+## NOT_FOUND 오류 대응
+vercel.json 파일이 아래 구조인지 확인합니다.
+
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+
+## 휴대폰 사용
+배포 주소를 휴대폰 브라우저에서 열고, 브라우저 메뉴에서 "홈 화면에 추가"를 누르면 앱처럼 사용할 수 있습니다.
